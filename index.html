@@ -633,8 +633,9 @@ footer img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-posi
   function loop(now){
     raf=0;if(!on)return;
     const t=now/1000,dt=Math.min(.05,last?t-last:.016);last=t;
-    const el=t-t0,c=Math.floor(el/CYCLE);if(c!==cyc){cyc=c;fired={};scatter()}
-    draw(((el%CYCLE)+CYCLE)%CYCLE,dt);
+    const el=t-t0,STOP=2*CYCLE+T_HIT;
+    if(el>=STOP){draw(Math.min(T_HIT+(el-STOP),7),dt)}  /* after the third slam (~25s) it stays stamped */
+    else{const c=Math.floor(el/CYCLE);if(c!==cyc){cyc=c;fired={};scatter()}draw(((el%CYCLE)+CYCLE)%CYCLE,dt)}
     raf=requestAnimationFrame(loop);
   }
   const start=()=>{if(!reduce&&on&&!raf&&loaded>=2){last=0;raf=requestAnimationFrame(loop)}};
